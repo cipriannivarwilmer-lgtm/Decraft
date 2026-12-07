@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Planes DECRAFT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Archivo:ital,wght@1,900&display=swap">
+<style>
+/* Concepto: negro con un solo azul. Tres tarjetas oscuras y una tarjeta azul (el plan con Modo Agente). Movimiento suave, reservado a los precios. */
+:root{
+  --bg:#0A0B0D; --panel:#121418; --raised:#1A1D23; --line:#262A32;
+  --fg:#F1F4F8; --mut:#98A0AD; --blue:#2F6BFF; --blue-l:#7FA6FF; --on-blue:#FFFFFF;
+  --display:'Sora','DM Sans',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --brand:'Archivo','Sora',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(900px circle at 50% -5%,#171B24 0%,var(--bg) 65%) no-repeat;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1200px;margin:0 auto}
+:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+button{font-family:inherit}
+.dk{font-family:var(--brand);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:22px;text-decoration:none;color:var(--fg)}
+.back{font-size:14px;color:var(--mut);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--fg)}
+
+.head{text-align:center;padding-block:56px 36px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-l)}
+h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(36px,6.4vw,72px);line-height:1.03;letter-spacing:-.045em;max-width:820px;text-wrap:balance}
+.sub{margin:0;color:var(--mut);max-width:480px;font-size:18px;text-wrap:balance}
+.rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:.15;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Interruptor */
+.switch{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:48px;flex-wrap:wrap}
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{position:relative;z-index:1;min-height:42px;padding:0 24px;border:0;background:none;border-radius:999px;font-size:14px;font-weight:500;color:var(--mut);cursor:pointer;transition:color .25s}
+.seg button[aria-pressed="true"]{color:var(--on-blue)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--blue);border-radius:999px;transition:transform .4s var(--ease)}
+.seg[data-mode="y"] .pill{transform:translateX(100%)}
+.save{font-size:13px;color:var(--mut)}
+
+/* Tarjetas */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.card{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:20px;min-width:0;padding:28px 24px;border-radius:28px;border:1px solid var(--line);
+  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(47,107,255,.12),transparent 62%),var(--panel);
+  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease);animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*90ms + 300ms)}
+.card:hover{transform:translateY(-6px);border-color:#3A4150;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card h2{margin:0;font-size:26px;line-height:1}
+.badge{position:absolute;top:-12px;left:24px;padding:4px 12px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-size:12px;font-weight:600}
+.for{margin:-8px 0 0;color:var(--mut);font-size:14.5px;min-height:44px}
+.price{display:flex;align-items:baseline;gap:6px}
+.price .cur{font-family:var(--display);font-weight:500;font-size:22px;color:var(--mut)}
+.price .amt{font-family:var(--display);font-weight:600;font-size:52px;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.price .per{color:var(--mut);font-size:14px}
+.bill{margin-top:-12px;min-height:20px;color:var(--mut);font-size:13px}
+.cta{min-height:50px;border-radius:999px;border:1px solid #3A4150;background:transparent;color:var(--fg);font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .25s,color .25s,border-color .25s}
+.cta:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.cta:active{transform:scale(.97)}
+.credits{padding:14px 16px;border-radius:16px;background:var(--raised);border:1px solid var(--line)}
+.credits b{display:block;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.04em;color:var(--blue-l);font-variant-numeric:tabular-nums}
+.credits span{color:var(--mut);font-size:13px}
+.lead{margin:0 0 -6px;color:var(--mut);font-size:13px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:14.5px}
+.list li{display:flex;gap:10px;line-height:1.38;animation:pop .6s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 700ms + var(--k,0)*45ms)}
+.list li::before{content:"";flex:none;width:17px;height:17px;margin-top:2px;background:var(--blue-l);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.list li.off{color:#6C7482}
+.list li.off::before{background:#4A515E}
+@keyframes pop{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
+/* Tarjeta azul */
+.card.blue{background:linear-gradient(160deg,#3C78FF 0%,#2F6BFF 45%,#2358DB 100%);color:var(--on-blue);border-color:#5C8DFF;overflow:hidden}
+.card.blue::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 7s ease-in-out 2s infinite;pointer-events:none}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.card.blue .for,.card.blue .price .cur,.card.blue .price .per,.card.blue .bill,.card.blue .lead,.card.blue .credits span{color:rgba(255,255,255,.78)}
+.card.blue .badge{background:var(--on-blue);color:var(--blue)}
+.card.blue .cta{background:var(--on-blue);border-color:var(--on-blue);color:var(--blue)}
+.card.blue .cta:hover{background:transparent;color:var(--on-blue)}
+.card.blue .credits{background:rgba(10,11,13,.22);border-color:rgba(255,255,255,.2)}
+.card.blue .credits b{color:var(--on-blue)}
+.card.blue .list li::before{background:var(--on-blue)}
+.card.blue:hover{border-color:#8FB0FF;box-shadow:0 28px 60px rgba(47,107,255,.35)}
+
+.engines{margin-top:56px}
+.engines .eyebrow{display:block;margin-bottom:14px}
+.eng-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eng{padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.eng b{display:block;font-size:20px;margin-bottom:8px}
+.eng span{color:var(--mut);font-size:15px}
+.eng-note{margin:12px 0 0;color:var(--mut);font-size:13.5px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.facts div{padding:22px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:4px}
+.facts span{color:var(--mut);font-size:14.5px}
+.fine{margin:28px 0 0;color:var(--mut);font-size:13px;max-width:720px}
+
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;transition:opacity .3s,transform .3s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.eng-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div,.facts div+div{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}.head{padding-block:32px 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <a class="logo dk" href="#">DECRAFT</a>
+    <a class="back" href="#">Volver al inicio</a>
+  </div>
+
+  <header class="head">
+    <span class="eyebrow rise" style="--i:0">Planes</span>
+    <h1 class="rise" style="--i:1">Elige cómo quieres editar</h1>
+    <p class="sub rise" style="--i:2">Empieza gratis y sube cuando lo necesites. Todos los planes permiten uso comercial.</p>
+  </header>
+
+  <div class="switch rise" style="--i:3">
+    <div class="seg" id="seg" data-mode="m" role="group" aria-label="Facturación">
+      <span class="pill" aria-hidden="true"></span>
+      <button type="button" data-mode="m" aria-pressed="true">Mensual</button>
+      <button type="button" data-mode="y" aria-pressed="false">Anual</button>
+    </div>
+    <span class="save">Paga 10 meses, recibe 12</span>
+  </div>
+
+  <div class="grid">
+
+    <article class="card" style="--i:0">
+      <h2 class="dk">Básic</h2>
+      <p class="for">Para probar la app sin pagar.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">0</span><span class="per">gratis</span></div>
+      <div class="bill">Sin tarjeta</div>
+      <button class="cta" type="button" data-buy="Básic">Empezar gratis</button>
+      <div class="credits"><b data-count="50">50</b><span>créditos al mes · unos 2 videos</span></div>
+      <ul class="list" style="--i:0">
+        <li style="--k:0">Exporta en 720p, 30 fps</li>
+        <li style="--k:1">Videos de hasta 30 segundos</li>
+        <li style="--k:2">Cortes de silencios y subtítulos</li>
+        <li style="--k:3">5 plantillas y 1 GB (7 días)</li>
+        <li style="--k:4">Uso comercial permitido</li>
+        <li class="off" style="--k:5">Con marca de agua</li>
+        <li class="off" style="--k:6">Sin voz ni miniaturas</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--i:1">
+      <h2 class="dk">Studio</h2>
+      <p class="for">Para creadores y negocios que publican seguido.</p>
+      <div class="price"><span class="cur">$</span><span class="amt" data-m="14.99" data-y="12.42">14.99</span><span class="per">/mes</span></div>
+      <div class="bill" data-m="Facturado cada mes" data-y="Facturado $149 al año">Facturado cada mes</div>
+      <button class="cta" type="button" data-buy="Studio">Elegir Studio</button>
+      <div class="credits"><b data-count="400">400</b><span>créditos al mes · unos 16 videos</span></div>
+      <p class="lead">Todo lo de Básic, y además:</p>
+      <ul class="list" style="--i:1">
+        <li style="--k:0">1080p, sin marca de agua</li>
+        <li style="--k:1">Voz con IA y motion graphics</li>
+        <li style="--k:2">Miniaturas y 3 formatos automáticos</li>
+        <li style="--k:3">Clips desde un video largo</li>
+        <li style="--k:4">Título y hashtags con IA</li>
+        <li style="--k:5">1 perfil de estilo y 1 kit de marca</li>
+        <li style="--k:6">50 plantillas y 20 GB</li>
+        <li style="--k:7">Créditos acumulables y garantía de 7 días</li>
+      </ul>
+    </article>
+
+    <article class="card blue" style="--i:2">
+      <span class="badge">Modo Agente</span>
+      <h2 class="dk">Creative</h2>
+      <p class="for">Para quien edita todos los días y quiere que un agente trabaje por él.</p>
+      <div class="price"><span class="cur">$</span><span class="amt" data-m="34.99" data-y="29.08">34.99</span><span class="per">/mes</span></div>
+      <div class="bill" data-m="Facturado cada mes" data-y="Facturado $349 al año">Facturado cada mes</div>
+      <button class="cta" type="button" data-buy="Creative">Elegir Creative</button>
+      <div class="credits"><b data-count="1200">1,200</b><span>créditos al mes · unos 48 videos</span></div>
+      <p class="lead">Todo lo de Studio, y además:</p>
+      <ul class="list" style="--i:2">
+        <li style="--k:0">Modo Agente: un proyecto completo con una instrucción</li>
+        <li style="--k:1">Funciona en la nube con la PC apagada</li>
+        <li style="--k:2">Exporta en 2K, 30 fps</li>
+        <li style="--k:3">Traducción y doblaje a 10 idiomas</li>
+        <li style="--k:4">3 perfiles de estilo y 3 kits de marca</li>
+        <li style="--k:5">Todas las plantillas y 100 GB</li>
+        <li style="--k:6">3 ediciones a la vez</li>
+        <li style="--k:7">10% de descuento en paquetes extra</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--i:3">
+      <span class="badge">Todo incluido</span>
+      <h2 class="dk">Agency</h2>
+      <p class="for">Para agencias y editores que no quieren límites.</p>
+      <div class="price"><span class="cur">$</span><span class="amt" data-m="79.99" data-y="66.58">79.99</span><span class="per">/mes</span></div>
+      <div class="bill" data-m="Facturado cada mes" data-y="Facturado $799 al año">Facturado cada mes</div>
+      <button class="cta" type="button" data-buy="Agency">Elegir Agency</button>
+      <div class="credits"><b data-count="3500">3,500</b><span>créditos al mes · unos 140 videos</span></div>
+      <p class="lead">Todo lo de Creative, y además:</p>
+      <ul class="list" style="--i:3">
+        <li style="--k:0">Exporta en 4K a 60 fps</li>
+        <li style="--k:1">Modo Agente completo, 6 proyectos a la vez</li>
+        <li style="--k:2">Video generado de alta calidad</li>
+        <li style="--k:3">Doblaje a todos los idiomas</li>
+        <li style="--k:4">10 perfiles de estilo y 10 kits de marca</li>
+        <li style="--k:5">Plantillas exclusivas y 500 GB</li>
+        <li style="--k:6">Enlace de revisión para clientes</li>
+        <li style="--k:7">3 usuarios, prioridad máxima y acceso anticipado</li>
+        <li style="--k:8">15% en paquetes extra y chat directo</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="engines">
+    <span class="eyebrow">Dos motores de IA</span>
+    <div class="eng-grid">
+      <div class="eng"><b class="dk">Montage</b><span>Entiende lo que pides y edita: cortes, silencios, subtítulos y el plan del Modo Agente.</span></div>
+      <div class="eng"><b class="dk">Craft</b><span>Crea lo que no tienes: miniaturas, imágenes, motion graphics y video generado.</span></div>
+    </div>
+    <p class="eng-note">Editar gasta pocos créditos y crear gasta más. Antes de cada acción ves cuántos créditos costará.</p>
+  </div>
+
+  <div class="facts">
+    <div><b>Créditos acumulables</b><span>En los planes de pago, lo que no uses pasa al mes siguiente, hasta el doble de tu cuota.</span></div>
+    <div><b>Garantía de 7 días</b><span>Si no te convence un plan de pago y usaste menos del 10% de tus créditos, te devolvemos lo que pagaste.</span></div>
+    <div><b>Sube de plan sin perder</b><span>Si mejoras en tus primeros 30 días, se te descuenta lo ya pagado.</span></div>
+  </div>
+  <p class="fine">Precios en USD, sujetos a cambio antes del lanzamiento. Los paquetes extra de créditos se compran aparte y vencen a los 90 días. Si usas el 10% o más de los créditos de tu plan, ya no aplica el reembolso.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function(n){ return Math.round(n).toLocaleString('en-US'); };
+
+  // Créditos que suben al cargar
+  document.querySelectorAll('[data-count]').forEach(function(el, i){
+    if (reduce) return;
+    var end = +el.dataset.count, t0 = performance.now() + 300 + i*120, dur = 1000;
+    el.textContent = '0';
+    (function f(t){
+      var p = Math.max(0, Math.min(1, (t - t0)/dur));
+      el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(f);
+    })(performance.now());
+  });
+
+  // Luz que sigue al cursor
+  document.querySelectorAll('.card:not(.blue)').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    c.addEventListener('pointerleave', function(){ c.style.setProperty('--mx','50%'); c.style.setProperty('--my','0%'); });
+  });
+
+  // Mensual / anual
+  var seg = document.getElementById('seg');
+  function setMode(mode){
+    seg.dataset.mode = mode;
+    seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === mode); });
+    document.querySelectorAll('.amt[data-m]').forEach(function(el){
+      var to = +el.dataset[mode], from = parseFloat(el.textContent) || to;
+      if (reduce) { el.textContent = to.toFixed(2); return; }
+      var t0 = performance.now();
+      (function f(t){
+        var p = Math.min(1, (t - t0)/450), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (from + (to - from)*e).toFixed(2);
+        if (p < 1) requestAnimationFrame(f);
+      })(t0);
+    });
+    document.querySelectorAll('.bill[data-m]').forEach(function(el){ el.textContent = el.dataset[mode]; });
+  }
+  seg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+
+  // Botones (demo)
+  var toast = document.getElementById('toast'), timer;
+  document.querySelectorAll('[data-buy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      toast.textContent = 'Demo: aquí se abriría el pago del plan ' + b.dataset.buy + '.';
+      toast.classList.add('on'); clearTimeout(timer);
+      timer = setTimeout(function(){ toast.classList.remove('on'); }, 2600);
+    });
+  });
+})();
+</script>
+
+</body></html>

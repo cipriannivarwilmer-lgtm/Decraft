@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user onboarding profile and preferences for DECRAFT Studio.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name entered during onboarding."
+        },
+        "age": {
+          "type": "integer",
+          "description": "User age (must be 15 or older)."
+        },
+        "acceptedPrivacy": {
+          "type": "boolean",
+          "description": "Whether the user accepted the privacy policy."
+        },
+        "isOver15": {
+          "type": "boolean",
+          "description": "Whether the user confirmed they are 15 or older."
+        },
+        "authProvider": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Authentication method used."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "User email address from auth provider."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "age",
+        "acceptedPrivacy",
+        "isOver15",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile storing onboarding name, age, consent flags, and timestamps."
+    }
+  }
+}

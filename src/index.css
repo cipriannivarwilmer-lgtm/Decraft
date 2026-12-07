@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #18181b;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.squircle-30 {
+  border-radius: 30%;
+}
+
+/* Subtle custom scrollbar for clean chat panel */
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.16);
+}
+
+/* Replicated Thinking Timeline Card (light mode, scoped to .thinking-card) */
+.thinking-card {
+  --tc-bg: #fafafa;
+  --tc-ink: #111114;
+  --tc-act: #3b3b3f;
+  --tc-done: #7a7a80;
+  --tc-pend: #b6b6bb;
+  --tc-sub: #a4a4aa;
+  --tc-mid: #a9a9af;
+  --tc-rail: #e4e4e8;
+  --tc-nb: #dcdce1;
+  --tc-blue-main: #2563eb;
+  --tc-blue-bg: #eff6ff;
+  --tc-blue: #3b94ec;
+  --tc-pill-bg: #fcebd0;
+  --tc-pill-tx: #c8800d;
+
+  width: 100%;
+  background: var(--tc-bg);
+  border-radius: 20px;
+  padding: 10px 16px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -10px rgba(0, 0, 0, 0.12);
+}
+
+.thinking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.thinking-step {
+  position: relative;
+}
+
+.thinking-step::before,
+.thinking-step::after {
+  content: "";
+  position: absolute;
+  left: 8.25px;
+  top: 25px;
+  bottom: -7px;
+  width: 1.5px;
+  border-radius: 2px;
+  background: var(--tc-rail);
+  transition: opacity 0.3s;
+}
+
+.thinking-step::after {
+  width: 2px;
+  left: 8px;
+  background: var(--tc-blue-main);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.12s;
+}
+
+.thinking-step.done::after {
+  transform: scaleY(1);
+}
+
+.thinking-step.s5::before,
+.thinking-step.s5::after {
+  display: none;
+}
+
+.thinking-step.s3.open::before {
+  opacity: 0;
+}
+
+.thinking-head {
+  position: relative;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  padding-right: 72px;
+}
+
+.thinking-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--tc-pend);
+  transition: color 0.35s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thinking-step.active .thinking-title {
+  color: var(--tc-act);
+}
+
+.thinking-step.done .thinking-title {
+  color: var(--tc-done);
+}
+
+.thinking-step.s5 .thinking-title {
+  color: var(--tc-ink);
+}
+
+.thinking-node {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tc-bg);
+  border: 1.5px solid var(--tc-nb);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.thinking-node .thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tc-blue-main);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: 0.3s;
+}
+
+.thinking-node .thinking-ck {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thinking-node .thinking-ck path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s ease 0.12s;
+}
+
+.thinking-node .thinking-lk {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: var(--tc-blue);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.thinking-step.active .thinking-node {
+  background: var(--tc-blue-bg);
+  border-color: #60a5fa;
+}
+
+.thinking-step.active .thinking-node .thinking-dot {
+  opacity: 1;
+  transform: none;
+  animation: thinking-br 1.8s ease-in-out infinite;
+}
+
+.thinking-step.active .thinking-node::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tc-blue-main);
+  animation: thinking-ring 1.9s ease-out infinite;
+}
+
+.thinking-step.done .thinking-node {
+  background: var(--tc-blue-main);
+  border-color: var(--tc-blue-main);
+  animation: thinking-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.thinking-step.done .thinking-node .thinking-ck path {
+  stroke-dashoffset: 0;
+}
+
+.thinking-step.s5 .thinking-node {
+  border-color: var(--tc-blue);
+  border-width: 1.6px;
+}
+
+.thinking-meta {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 32px;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+}
+
+.thinking-meta > * {
+  grid-area: 1 / 1;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.thinking-st {
+  color: var(--tc-blue);
+  opacity: 0;
+  transform: translateX(4px);
+}
+
+.thinking-step.active .thinking-st {
+  opacity: 1;
+  transform: none;
+}
+
+.thinking-du {
+  color: var(--tc-mid);
+  opacity: 0;
+}
+
+.thinking-step.done .thinking-du {
+  opacity: 1;
+}
+
+.thinking-pill {
+  background: var(--tc-pill-bg);
+  color: var(--tc-pill-tx);
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.thinking-sub {
+  position: relative;
+  padding-bottom: 0;
+  transition: padding 0.35s;
+}
+
+.thinking-step.s3.open .thinking-sub {
+  padding-bottom: 2px;
+}
+
+.thinking-si {
+  position: relative;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  transition: height 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.35s;
+}
+
+.thinking-si.on {
+  height: 27px;
+  opacity: 1;
+}
+
+.thinking-sd {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: #cfcfd4;
+  transition: 0.3s;
+}
+
+.thinking-si.on:not(.done) .thinking-sd {
+  background: var(--tc-blue-main);
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -0.5px;
+  animation: thinking-sdp 1.8s ease-in-out infinite;
+}
+
+.thinking-txt {
+  display: grid;
+  font-size: 12.5px;
+}
+
+.thinking-txt b {
+  grid-area: 1 / 1;
+  font-weight: 400;
+  color: var(--tc-sub);
+  white-space: nowrap;
+  transition: opacity 0.35s;
+}
+
+.thinking-td {
+  opacity: 0;
+}
+
+.thinking-si.done .thinking-td {
+  opacity: 1;
+}
+
+.thinking-si.done .thinking-ta {
+  opacity: 0;
+}
+
+.thinking-si.on:not(.done) .thinking-ta {
+  background: linear-gradient(90deg, var(--tc-sub) 30%, var(--tc-act) 50%, var(--tc-sub) 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: thinking-sh 2.4s linear infinite;
+}
+
+.thinking-rc {
+  position: absolute;
+  left: 8px;
+  width: 14px;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.thinking-rc path {
+  fill: none;
+  stroke: var(--tc-rail);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s ease 0.1s;
+}
+
+.thinking-rc.top {
+  top: -7px;
+  height: 18px;
+}
+
+.thinking-rc.bot {
+  bottom: -7px;
+  height: 20px;
+}
+
+.thinking-rl {
+  position: absolute;
+  left: 19.25px;
+  top: 10px;
+  bottom: 15px;
+  width: 1.5px;
+  background: var(--tc-rail);
+  opacity: 0;
+  transition: opacity 0.3s 0.2s;
+}
+
+.thinking-step.s3.open .thinking-rc,
+.thinking-step.s3.open .thinking-rl {
+  opacity: 1;
+}
+
+.thinking-step.s3.open .thinking-rc path {
+  stroke-dashoffset: 0;
+}
+
+.thinking-flow {
+  position: absolute;
+  left: 18.5px;
+  bottom: 19px;
+  width: 2px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, var(--tc-blue-main));
+  opacity: 0;
+}
+
+.thinking-step.s3.open .thinking-flow {
+  animation: thinking-fl 1.7s ease-in infinite 0.7s;
+}
+
+@keyframes thinking-br {
+  50% {
+    transform: scale(0.7);
+  }
+}
+
+@keyframes thinking-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes thinking-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes thinking-sdp {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes thinking-sh {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes thinking-fl {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-flow,
+  .thinking-step.active .thinking-node::after,
+  .thinking-si.on:not(.done) .thinking-ta {
+    animation: none;
+  }
+}

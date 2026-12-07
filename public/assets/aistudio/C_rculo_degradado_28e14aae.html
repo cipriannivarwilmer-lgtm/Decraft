@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Círculo degradado</title>
+<style>
+:root{
+  --bg:#eef1f6; --tile:#ffffff; --tile-edge:rgba(20,30,60,.06); --shadow:rgba(40,55,90,.22); --ink:#5b6577;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#12141a; --tile:#1c1f28; --tile-edge:rgba(255,255,255,.07); --shadow:rgba(0,0,0,.55); --ink:#9aa3b5; }
+}
+:root[data-theme="dark"]{ --bg:#12141a; --tile:#1c1f28; --tile-edge:rgba(255,255,255,.07); --shadow:rgba(0,0,0,.55); --ink:#9aa3b5; }
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--tile:#fff;--tile-edge:rgba(20,30,60,.08);--shadow:rgba(40,55,90,.25);--ink:#5b6577;color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;touch-action:none;overflow:hidden}
+.tile{width:min(56vw,280px);aspect-ratio:1;border-radius:22.4%;background:var(--tile);box-shadow:0 0 0 1px var(--tile-edge),0 24px 50px -18px var(--shadow);display:grid;place-items:center}
+.tile svg{width:82%;height:auto;overflow:visible}
+.sizes{display:flex;align-items:flex-end;gap:18px}
+.sizes .tile{box-shadow:0 0 0 1px var(--tile-edge),0 8px 18px -10px var(--shadow)}
+.modes{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--tile);box-shadow:0 0 0 1px var(--tile-edge)}
+.modes button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:9px 14px;background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.modes button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+p{margin:0;font-size:15px;font-weight:600;text-align:center;max-width:30ch;line-height:1.4;min-height:2.8em}
+</style>
+</head>
+<body>
+<div class="tile">
+<svg id="main" viewBox="0 -40 400 310" aria-label="Círculo que mueve los ojos">
+  <defs>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="245">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbfbfd"/><stop offset=".85" stop-color="#eceef4"/><stop offset="1" stop-color="#d9dde7"/>
+    </linearGradient>
+    <radialGradient id="hl" gradientUnits="userSpaceOnUse" cx="190" cy="70" r="120">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2c31"/><stop offset="1" stop-color="#0d0d10"/>
+    </linearGradient>
+    <clipPath id="shape">
+      <rect x="40" y="140" width="320" height="100" rx="50"/>
+      <circle cx="130" cy="145" r="60"/>
+      <circle cx="218" cy="108" r="82"/>
+      <circle cx="306" cy="168" r="54"/>
+    </clipPath>
+    <filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="104" y1="46" x2="262" y2="210"><stop offset="0" stop-color="#3563e6"/><stop offset=".42" stop-color="#6f93ee"/><stop offset=".75" stop-color="#c3cff4"/><stop offset="1" stop-color="#f2f4f9"/></linearGradient>
+    <linearGradient id="bulbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset=".55" stop-color="#ffd53d"/><stop offset="1" stop-color="#ffbd1c"/></linearGradient>
+    <radialGradient id="glowg"><stop offset="0" stop-color="#ffe68a" stop-opacity=".85"/><stop offset=".5" stop-color="#ffd84d" stop-opacity=".32"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+    <filter id="inner" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#2a46a0" result="c"/>
+      <feComposite in="c" in2="SourceAlpha" operator="out" result="outside"/>
+      <feGaussianBlur in="outside" stdDeviation="5" result="b1"/>
+      <feGaussianBlur in="outside" stdDeviation="14" result="b2"/>
+      <feOffset in="b1" dy="-3" result="o1"/>
+      <feOffset in="b2" dy="-6" result="o2"/>
+      <feComposite in="o1" in2="SourceAlpha" operator="in" result="s1"/>
+      <feComposite in="o2" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComponentTransfer in="s1" result="s1l"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feComponentTransfer in="s2" result="s2l"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2l"/><feMergeNode in="s1l"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse id="shadow" cx="200" cy="252" rx="86" ry="9" fill="#2a3550" opacity=".16" filter="url(#blur)"/>
+  <g id="cloud">
+    <g filter="url(#inner)">
+      <circle cx="200" cy="140" r="104" fill="url(#cg)"/>
+    </g>
+    <g id="face">
+      <g id="eyeL" transform="translate(166 152)"><rect x="-12" y="-31" width="24" height="62" rx="12" fill="#000"/></g>
+      <g id="eyeR" transform="translate(234 152)"><rect x="-12" y="-31" width="24" height="62" rx="12" fill="#000"/></g>
+    </g>
+    <!-- pensando: burbujas -->
+    <g id="bubbles">
+      <circle id="b1" r="4" fill="#fff" stroke="#d3d8e4" stroke-width="1.2"/>
+      <circle id="b2" r="7" fill="#fff" stroke="#d3d8e4" stroke-width="1.2"/>
+      <g id="b3">
+        <circle r="23" fill="#fff" stroke="#d3d8e4" stroke-width="1.2"/>
+        <circle id="d0" cx="-10" r="3.4" fill="#7d879c"/><circle id="d1" cx="0" r="3.4" fill="#7d879c"/><circle id="d2" cx="10" r="3.4" fill="#7d879c"/>
+      </g>
+    </g>
+    <!-- ejecutando: engranajes -->
+    <g id="gears" opacity="0">
+      <g id="gA"><circle r="15" fill="none" stroke="#8f9ab0" stroke-width="6" stroke-dasharray="2.95 2.94"/><circle r="11.5" fill="none" stroke="#8f9ab0" stroke-width="4.5"/></g>
+      <g id="gB"><circle r="9" fill="none" stroke="#8f9ab0" stroke-width="4" stroke-dasharray="2.83 2.83"/><circle r="6.8" fill="none" stroke="#8f9ab0" stroke-width="3.2"/></g>
+    </g>
+    <!-- pensando: bombillo -->
+    <g id="bulb" opacity="0">
+      <circle id="glow" r="50" cx="0" cy="-4" fill="url(#glowg)" opacity="0"/>
+      <g id="rays" stroke="#f6b400" stroke-width="3.2" stroke-linecap="round"></g>
+      <path d="M-8 12.5 C-8 7 -16 3 -16 -5 A16 16 0 0 1 16 -5 C16 3 8 7 8 12.5 Z" fill="#e3e7f0" stroke="#c4cad9" stroke-width="1.4"/>
+      <path id="bOn" d="M-8 12.5 C-8 7 -16 3 -16 -5 A16 16 0 0 1 16 -5 C16 3 8 7 8 12.5 Z" fill="url(#bulbg)" opacity="0"/>
+      <path d="M-4.5 11 V3.5 L0 -2.5 L4.5 3.5 V11" fill="none" stroke="#b6bdcc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="fil" d="M-4.5 11 V3.5 L0 -2.5 L4.5 3.5 V11" fill="none" stroke="#e88a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+      <ellipse cx="-7" cy="-10" rx="2.6" ry="6" fill="#fff" opacity=".65" transform="rotate(22 -7 -10)"/>
+      <rect x="-7" y="13.5" width="14" height="4.5" rx="2.2" fill="#a7b0c5"/>
+      <rect x="-5.5" y="19" width="11" height="4.5" rx="2.2" fill="#8f9ab0"/>
+      <rect x="-2.5" y="24.5" width="5" height="3.5" rx="1.7" fill="#7b869d"/>
+    </g>
+  </g>
+</svg>
+</div>
+
+<div class="sizes" aria-hidden="true">
+  <div class="tile" style="width:84px"><svg viewBox="0 -40 400 310"><use href="#cloud"/></svg></div>
+  <div class="tile" style="width:56px"><svg viewBox="0 -40 400 310"><use href="#cloud"/></svg></div>
+  <div class="tile" style="width:36px"><svg viewBox="0 -40 400 310"><use href="#cloud"/></svg></div>
+</div>
+
+<div class="modes" role="group" aria-label="Estado de la nube">
+  <button type="button" data-m="libre" aria-pressed="true">Libre</button>
+  <button type="button" data-m="pensando" aria-pressed="false">Pensando</button>
+  <button type="button" data-m="ejecutando" aria-pressed="false">Ejecutando</button>
+</div>
+<p id="cap">Mueve el dedo o el cursor y te sigue con la mirada.</p>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var eyeL=$('eyeL'), eyeR=$('eyeR'), face=$('face'), cloud=$('cloud'), shadow=$('shadow'), main=$('main');
+  var bubbles=$('bubbles'), bulb=$('bulb'), glow=$('glow'), bOn=$('bOn'), fil=$('fil'), rays=$('rays'), gears=$('gears'), gA=$('gA'), gB=$('gB'), cap=$('cap');
+  var bub=[$('b1'),$('b2'),$('b3')], bx=[291,306,331], by=[72,48,20], dots=[$('d0'),$('d1'),$('d2')];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var texts={libre:'Mueve el dedo y te sigue con la mirada. Tócala y salta.',pensando:'Pensando…',ejecutando:'Ejecutando una tarea…'};
+  var mode='libre', th=0, wk=0, side=1;
+  var pos=0, vel=0, target=0, posY=0, velY=0, targetY=0, lag=0, poke=0;
+  var blink=0, nextBlink=2, blinkT=-1, doubleBlink=false;
+  var nextGlance=1.2, lastPointer=-99, t=0, last=performance.now();
+  var choices=[-1,-.55,0,.55,1];
+  var btns=document.querySelectorAll('.modes button');
+  var bA=0, lit=0, tk=0, RN=7, rayEls=[];
+  for(var q0=0;q0<RN;q0++){ var ln=document.createElementNS('http://www.w3.org/2000/svg','line'); rays.appendChild(ln); rayEls.push(ln); }
+
+  function smooth(p,v,tg,k,dt){ // spring crítico amortiguado
+    var x=p-tg, e=Math.exp(-k*dt);
+    var nv=(v+(k*x))*dt, np=(x+nv)*e;
+    return [tg+np, (v-k*nv)*e];
+  }
+  function clamp(x,a,b){ return Math.max(a,Math.min(b,x)); }
+  function backOut(x){ var c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); }
+
+  function setMode(m){
+    if(!texts[m]) m='libre';
+    mode=m; nextGlance=t; blinkT=-1; blink=0; tk=0;
+    for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-m')===m ? 'true':'false');
+    cap.textContent=texts[m];
+  }
+
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
+
+    // a dónde mira según el estado
+    if(mode==='libre'){
+      var pointerActive = t-lastPointer < 2.6;
+      if(!pointerActive && t>nextGlance){
+        var c; do{ c=choices[Math.floor(Math.random()*choices.length)]; }while(c===target);
+        target=c; targetY=(Math.random()-.5)*.5;
+        nextGlance = t + 1.1 + Math.random()*1.8;
+      }
+    } else if(mode==='pensando'){
+      if(t>nextGlance){ side=-side; target=side*.8; targetY=-1; nextGlance=t+1.5+Math.random()*1.3; }
+    } else {
+      if(t>nextGlance){ side=-side; target=side*.9; targetY=.45+Math.random()*.25; nextGlance=t+.45+Math.random()*.3; }
+    }
+    var k = mode==='ejecutando' ? 17 : (mode==='pensando' ? 8 : (reduce?5:11));
+    var r=smooth(pos,vel,target,k,dt); pos=r[0]; vel=r[1];
+    r=smooth(posY,velY,targetY,9,dt); posY=r[0]; velY=r[1];
+
+    var a=1-Math.exp(-5*dt);
+    th+=((mode==='pensando'?1:0)-th)*a;
+    wk+=((mode==='ejecutando'?1:0)-wk)*a;
+
+    // parpadeo
+    if(blinkT<0 && t>nextBlink){ blinkT=0; doubleBlink=Math.random()<.25; }
+    if(blinkT>=0){
+      blinkT+=dt/.34;
+      blink = 0.5-0.5*Math.cos(Math.min(blinkT,1)*2*Math.PI);
+      if(blinkT>=1){
+        blinkT=-1; blink=0;
+        nextBlink = t + (doubleBlink?.3:2.6+Math.random()*3);
+        doubleBlink=false;
+      }
+    }
+
+    var stretch = Math.min(Math.abs(vel)*.012,.12);
+    lag+=(pos-lag)*(1-Math.exp(-16*dt));
+    poke*=Math.exp(-3.5*dt);
+    var hopY=-Math.abs(Math.sin(t*13))*16*poke;
+    var aha=(mode==='pensando'&&tk>.55)?Math.exp(-(tk-.55)*5):0;
+    var base=(1-th*.10-wk*.28)*(1-poke*.4)*(1+aha*.14);
+    var sxv=1+stretch*.9-Math.abs(pos)*.03+wk*.08+blink*.05, syv=(1-stretch*.7)*(1-blink*.88)*base;
+    var dx=pos*20, dy=posY*9, dxR=lag*20, persp=pos*.06;
+    eyeL.setAttribute('transform','translate('+(166+dx)+' '+(152+dy)+') scale('+(sxv*(1-persp))+' '+(syv*(1-persp)*(1-th*.2))+')');
+    eyeR.setAttribute('transform','translate('+(234+dxR)+' '+(152+dy)+') scale('+(sxv*(1+persp))+' '+(syv*(1+persp)*(1+th*.05))+')');
+
+    face.setAttribute('transform','rotate('+(pos*1.4+th*4)+' 200 160)');
+
+    // flotación + vibración al ejecutar
+    var bob=Math.sin(t*1.6)*4;
+    var sh = reduce ? 0 : wk;
+    cloud.setAttribute('transform','translate('+(pos*3)+' '+(bob+hopY+Math.sin(t*26)*.7*sh)+') rotate('+(pos*.8+Math.sin(t*31)*.5*sh)+' 200 200)');
+    shadow.setAttribute('transform','scale('+(1-bob*.012)+' 1)');
+    shadow.setAttribute('opacity',(.16-bob*.006).toFixed(3));
+    // bombillo: aparece, se enciende con un parpadeo y lanza luz
+    var thinking=(mode==='pensando');
+    if(thinking) tk+=dt;
+    bA+=((thinking?1:0)-bA)*(1-Math.exp(-4.5*dt));
+    var litT=(thinking && tk>.5) ? ((tk<.58||tk>.66)?1:.2) : 0;
+    lit+=(litT-lit)*(1-Math.exp(-10*dt));
+    var ba=clamp(bA,0,1), bsc=.35+.65*backOut(ba), pulse=Math.sin(t*3);
+    bulb.setAttribute('opacity',clamp(ba*1.8,0,1).toFixed(2));
+    bulb.setAttribute('transform','translate(200 '+(-14+(1-ba)*26+Math.sin(t*1.8)*2.2)+') scale('+bsc+')');
+    bOn.setAttribute('opacity',lit.toFixed(2));
+    fil.setAttribute('opacity',lit.toFixed(2));
+    glow.setAttribute('opacity',(lit*(.8+.2*pulse)).toFixed(2));
+    glow.setAttribute('r',(50+4*pulse+aha*8).toFixed(1));
+    var burst=thinking?Math.max(0,1-(tk-.58)*2.2):0;
+    for(var q=0;q<RN;q++){
+      var ang=(-165+q*25)*Math.PI/180, w=Math.sin(t*4-q*.8)*.5+.5;
+      var r1=23, r2=r1+(7+8*w+10*burst)*lit, cs=Math.cos(ang), sn=Math.sin(ang);
+      var e=rayEls[q];
+      e.setAttribute('x1',(cs*r1).toFixed(1)); e.setAttribute('y1',(-4+sn*r1).toFixed(1));
+      e.setAttribute('x2',(cs*r2).toFixed(1)); e.setAttribute('y2',(-4+sn*r2).toFixed(1));
+      e.setAttribute('opacity',(lit*(.5+.5*w)).toFixed(2));
+    }
+
+    // burbujas de pensamiento
+    bubbles.setAttribute('opacity', clamp(th*3,0,1).toFixed(2));
+    for(var i=0;i<3;i++){
+      var s=backOut(clamp((th-i*.22)/.45,0,1));
+      bub[i].setAttribute('transform','translate('+bx[i]+' '+(by[i]+Math.sin(t*2.2+i)*1.6)+') scale('+Math.max(s,.001)+')');
+    }
+    for(var j=0;j<3;j++){
+      dots[j].setAttribute('transform','scale('+(.6+.55*(Math.sin(t*5-j*1.1)*.5+.5))+')');
+    }
+
+    // engranajes
+    var gs=.4+.6*wk;
+    gears.setAttribute('opacity', clamp(wk*2,0,1).toFixed(2));
+    gA.setAttribute('transform','translate(322 46) rotate('+(t*70)+') scale('+gs+')');
+    gB.setAttribute('transform','translate(302 70) rotate('+(-t*112+12)+') scale('+gs+')');
+
+    requestAnimationFrame(frame);
+  }
+
+  function follow(e){
+    if(mode!=='libre') return;
+    var rc=main.getBoundingClientRect();
+    var cx=rc.left+rc.width/2, cy=rc.top+rc.height*.6;
+    target=clamp((e.clientX-cx)/(Math.max(rc.width,200)*.7),-1,1);
+    targetY=clamp((e.clientY-cy)/(Math.max(rc.height,200)*1.2),-1,1);
+    lastPointer=t;
+  }
+  window.addEventListener('pointermove',follow,{passive:true});
+  window.addEventListener('pointerdown',follow,{passive:true});
+  main.addEventListener('pointerdown',function(){ poke=1; });
+
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){ var m=this.getAttribute('data-m'); try{ location.hash=m; }catch(e){} setMode(m); });
+  }
+  window.addEventListener('hashchange',function(){ setMode(location.hash.slice(1)); });
+  window.nube={ set:setMode }; // para usarlo desde tu app: nube.set('pensando')
+  setMode(location.hash.slice(1));
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
